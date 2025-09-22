@@ -108,7 +108,7 @@ php -S localhost:8000
 
 4. **Access the Application**
 ```
-[http://localhost:8000](https://bitcoining.ccbp.tech/)
+https://bitcoining.ccbp.tech/
 ```
 
 ## 🔑 API Configuration
