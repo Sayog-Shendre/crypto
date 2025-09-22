@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-coins"></i> Crypto Dashboard</h1>
+            <p>Live cryptocurrency market data powered by CoinGecko</p>
+        </header>
+
+        <!-- Highlights Section -->
+        <section class="highlights-section">
+            <h2>Market Highlights</h2>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <h3><i class="fas fa-arrow-up text-green"></i> Top Gainers (24h)</h3>
+                    <div id="top-gainers" class="highlight-content">
+                        <div class="skeleton-loader"></div>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <h3><i class="fas fa-arrow-down text-red"></i> Top Losers (24h)</h3>
+                    <div id="top-losers" class="highlight-content">
+                        <div class="skeleton-loader"></div>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <h3><i class="fas fa-volume-high"></i> Highest Volume</h3>
+                    <div id="highest-volume" class="highlight-content">
+                        <div class="skeleton-loader"></div>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <h3><i class="fas fa-fire"></i> Trending</h3>
+                    <div id="trending-coins" class="highlight-content">
+                        <div class="skeleton-loader"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="controls-section">
+            <div class="controls-container">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search cryptocurrencies..." class="search-input">
+                </div>
+                <div class="sort-container">
+                    <label for="sort-select">Sort by:</label>
+                    <select id="sort-select" class="sort-select">
+                        <option value="market_cap_desc">Market Cap (High to Low)</option>
+                        <option value="market_cap_asc">Market Cap (Low to High)</option>
+                        <option value="price_desc">Price (High to Low)</option>
+                        <option value="price_asc">Price (Low to High)</option>
+                        <option value="price_change_24h_desc">24h Change (High to Low)</option>
+                        <option value="price_change_24h_asc">24h Change (Low to High)</option>
+                        <option value="volume_desc">Volume (High to Low)</option>
+                        <option value="volume_asc">Volume (Low to High)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Coins Table -->
+        <section class="coins-section">
+            <h2>All Cryptocurrencies</h2>
+            <div class="table-container">
+                <table id="coins-table" class="coins-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>24h Change</th>
+                            <th>Market Cap</th>
+                            <th>Volume (24h)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coins-tbody">
+                        <!-- Table skeleton loader -->
+                        <tr class="skeleton-row">
+                            <td>
+                                <div class="skeleton-loader"></div>
+                            </td>
+                            <td>
+                                <div class="skeleton-loader"></div>
+                            </td>
+                            <td>
+                                <div class="skeleton-loader"></div>
+                            </td>
+                            <td>
+                                <div class="skeleton-loader"></div>
+                            </td>
+                            <td>
+                                <div class="skeleton-loader"></div>
+                            </td>
+                            <td>
+                                <div class="skeleton-loader"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+                <button id="prev-btn" class="pagination-btn" disabled>
+                    <i class="fas fa-chevron-left"></i> Previous
+                </button>
+                <span id="page-info" class="page-info">Page 1</span>
+                <button id="next-btn" class="pagination-btn">
+                    Next <i class="fas fa-chevron-right"></i>
+                </button>
+                <button id="load-more-btn" class="load-more-btn" style="display: none;">
+                    Load More
+                </button>
+            </div>
+        </section>
+
+        <!-- Error State -->
+        <div id="error-container" class="error-container" style="display: none;">
+            <div class="error-content">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Oops! Something went wrong</h3>
+                <p id="error-message">Failed to fetch cryptocurrency data</p>
+                <button id="retry-btn" class="retry-btn">
+                    <i class="fas fa-redo"></i> Retry
+                </button>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state" style="display: none;">
+            <div class="empty-content">
+                <i class="fas fa-search"></i>
+                <h3>No results found</h3>
+                <p>Try adjusting your search terms or filters</p>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay" style="display: none;">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coin Detail Modal -->
+    <div id="coin-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-coin-name">Bitcoin</h2>
+                <button id="modal-close" class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="modal-coin-details" class="coin-details">
+                    <div class="skeleton-loader"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
